@@ -1,0 +1,8 @@
+{
+  "name": "Tegner Moreira | Advocacia Criminal",
+  "description": "Site institucional da Tegner Moreira Advocacia Criminal — Dra. Elen Cristina Tegner Moreira (OAB/SC 41.438). Atuação em investigação defensiva, processos criminais, habeas corpus, tribunais superiores e execução penal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

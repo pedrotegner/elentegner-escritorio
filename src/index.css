@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f8f7f3;
+  --color-ivory: #fffefa;
+  --color-ink: #272722;
+  --color-muted: #68675f;
+  --color-gold: #ae8a50;
+  --color-gold-dark: #896a39;
+  --color-line: #e6e1d6;
+  --color-line-strong: #dcd5c8;
+  --color-soft: #f0ede5;
+  --color-selection: #e8d9bd;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-selection);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-dark);
+    outline-offset: 4px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.hero-orbital-accent::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 520px;
+  height: 520px;
+  right: -255px;
+  top: -255px;
+  border: 1px solid rgba(174, 138, 80, 0.14);
+  border-radius: 9999px;
+  box-shadow:
+    0 0 0 38px rgba(174, 138, 80, 0.025),
+    0 0 0 77px rgba(174, 138, 80, 0.02);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
