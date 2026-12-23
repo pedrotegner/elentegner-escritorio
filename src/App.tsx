@@ -8,34 +8,29 @@ import { LawyerProfile } from './components/LawyerProfile';
 import { LegalNotes } from './components/LegalNotes';
 import { PracticeAreas } from './components/PracticeAreas';
 import {
-  NAV_ITEMS,
+  TRACKED_SECTION_IDS,
   TRIAGE_CONTEXT_OPTIONS,
   type TriageContextOption,
 } from './data/siteContent';
 import { useActiveSection } from './hooks/useActiveSection';
-import { useElementVisible } from './hooks/useElementVisible';
-import { useToast } from './hooks/useToast';
 
 export default function App() {
-  const sectionIds = useMemo(() => NAV_ITEMS.map((item) => item.id), []);
-  const activeSection = useActiveSection(sectionIds);
-  const isContactVisible = useElementVisible('contato');
-  const { message, visible, showToast } = useToast();
+  const sectionIds = useMemo(() => [...TRACKED_SECTION_IDS], []);
+  const { activeSection, navigateTo } = useActiveSection(sectionIds);
 
   const [selectedTopic, setSelectedTopic] = useState<TriageContextOption>(
     TRIAGE_CONTEXT_OPTIONS[0],
   );
   const [selectionNonce, setSelectionNonce] = useState(0);
 
-  const handleSelectTopic = useCallback((topic: TriageContextOption) => {
-    setSelectedTopic(topic);
-    setSelectionNonce((prev) => prev + 1);
-
-    const contactEl = document.getElementById('contato');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
+  const handleSelectTopic = useCallback(
+    (topic: TriageContextOption) => {
+      setSelectedTopic(topic);
+      setSelectionNonce((prev) => prev + 1);
+      navigateTo('contato');
+    },
+    [navigateTo],
+  );
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -46,10 +41,10 @@ export default function App() {
         Pular para o conteúdo
       </a>
 
-      <Header activeSection={activeSection} />
+      <Header activeSection={activeSection} onNavigate={navigateTo} />
 
       <main id="conteudo">
-        <Hero />
+        <Hero onNavigate={navigateTo} />
         <PracticeAreas onSelectTopic={handleSelectTopic} />
         <LawyerProfile />
         <LegalNotes onSelectTopic={handleSelectTopic} />
@@ -57,15 +52,10 @@ export default function App() {
         <ContactSection
           selectedTopic={selectedTopic}
           selectionNonce={selectionNonce}
-          onNotify={showToast}
         />
       </main>
 
-      <Footer
-        toastMessage={message}
-        toastVisible={visible}
-        hideFloatingWhatsApp={isContactVisible}
-      />
+      <Footer onNavigate={navigateTo} />
     </div>
   );
 }

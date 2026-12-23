@@ -6,6 +6,7 @@ import {
   type LegalNote,
   type TriageContextOption,
 } from '../data/siteContent';
+import { Reveal, RevealLine } from './Reveal';
 
 interface LegalNotesProps {
   onSelectTopic: (topic: TriageContextOption) => void;
@@ -15,6 +16,8 @@ export function LegalNotes({ onSelectTopic }: LegalNotesProps) {
   const [activeNote, setActiveNote] = useState<LegalNote | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const [leadNote, ...secondaryNotes] = LEGAL_NOTES;
 
   useEffect(() => {
     if (!activeNote) {
@@ -56,69 +59,114 @@ export function LegalNotes({ onSelectTopic }: LegalNotesProps) {
   };
 
   return (
-    <section id="notas" className="bg-paper py-[76px] md:py-[105px]">
-      <div className="mx-auto w-[min(1160px,calc(100%-40px))] md:w-[min(1160px,calc(100%-56px))]">
-        <div className="mb-9 flex flex-col justify-between gap-4 md:mb-[53px] lg:flex-row lg:items-end lg:gap-9">
-          <div className="max-w-[720px]">
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.15em] text-gold-dark">
-              Conteúdo informativo
-            </p>
-            <h2 className="text-balance font-serif text-[clamp(32px,4.3vw,49px)] font-normal leading-[1.16] tracking-[-0.035em] text-ink">
-              Temas relevantes à defesa criminal.
-            </h2>
-            <p className="mt-[18px] max-w-[610px] text-[16px] text-muted">
-              Notas introdutórias sobre investigação defensiva, atuação nos
-              tribunais e prerrogativas profissionais.
-            </p>
+    <section id="notas" className="bg-paper py-[68px] md:py-[110px]">
+      <div className="golden-container">
+        <Reveal className="mb-[42px] grid grid-cols-1 items-end gap-[26px] lg:mb-[58px] lg:grid-cols-[1.618fr_1fr] lg:gap-[68px]">
+          <h2 className="text-balance font-serif text-[clamp(30px,4vw,46px)] font-normal leading-[1.14] tracking-[-0.035em] text-ink">
+            Temas relevantes à defesa criminal.
+          </h2>
+          <p className="m-0 text-[15px] leading-[1.7] text-muted">
+            Notas introdutórias sobre investigação defensiva, atuação nos
+            tribunais superiores e prerrogativas profissionais.
+          </p>
+        </Reveal>
+
+        <RevealLine className="bg-line" />
+
+        {/* Asymmetric Golden Ratio Editorial Broadsheet (61.8% lead / 38.2% companion notes) */}
+        <div className="grid grid-cols-1 gap-0 border-b border-line lg:grid-cols-[1.618fr_1fr]">
+          {/* Lead Editorial Note (61.8%) */}
+          {leadNote && (
+            <Reveal className="flex flex-col justify-between py-8 lg:border-r lg:border-line lg:py-11 lg:pr-[54px]">
+              <article className="group flex h-full flex-col justify-between">
+                <div>
+                  <p className="mb-4 text-[13px] font-medium text-gold-dark">
+                    <span>{leadNote.category}</span>
+                    <span aria-hidden="true" className="mx-2 text-muted/60">
+                      ·
+                    </span>
+                    <span className="text-muted">{leadNote.readingTime}</span>
+                  </p>
+                  <h3 className="text-balance font-serif text-[clamp(26px,3.2vw,36px)] font-normal leading-[1.18] tracking-[-0.025em] text-ink transition-colors duration-200 group-hover:text-gold-dark">
+                    {leadNote.title}
+                  </h3>
+                  <p className="mt-5 max-w-[58ch] text-[16px] leading-[1.78] text-muted">
+                    {leadNote.summary}
+                  </p>
+                  <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.75] text-[#55544d]">
+                    {leadNote.paragraphs[0]}
+                  </p>
+                </div>
+
+                <div className="mt-8">
+                  <button
+                    type="button"
+                    onClick={(event) =>
+                      handleOpenNote(leadNote, event.currentTarget)
+                    }
+                    className="group/btn inline-flex min-h-[42px] cursor-pointer items-center gap-2.5 text-[13.5px] font-semibold text-gold-dark transition-colors hover:text-ink"
+                  >
+                    <span>Ler nota completa</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-300 ease-out group-hover/btn:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </button>
+                </div>
+              </article>
+            </Reveal>
+          )}
+
+          {/* Stacked Companion Notes (38.2%) */}
+          <div className="flex flex-col border-t border-line lg:border-t-0">
+            {secondaryNotes.map((note, index) => (
+              <Reveal
+                key={note.id}
+                delayMs={(index + 1) * 90}
+                className={`flex flex-1 flex-col justify-between py-8 lg:pl-[46px] ${
+                  index === 0 ? 'border-b border-line' : ''
+                }`}
+              >
+                <article className="group flex h-full flex-col justify-between">
+                  <div>
+                    <p className="mb-3 text-[13px] font-medium text-gold-dark">
+                      <span>{note.category}</span>
+                      <span aria-hidden="true" className="mx-2 text-muted/60">
+                        ·
+                      </span>
+                      <span className="text-muted">{note.readingTime}</span>
+                    </p>
+                    <h3 className="font-serif text-[23px] font-normal leading-[1.24] text-ink transition-colors duration-200 group-hover:text-gold-dark">
+                      {note.title}
+                    </h3>
+                    <p className="mt-3 text-[14.5px] leading-[1.68] text-muted">
+                      {note.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-6">
+                    <button
+                      type="button"
+                      onClick={(event) =>
+                        handleOpenNote(note, event.currentTarget)
+                      }
+                      className="group/btn inline-flex min-h-[38px] cursor-pointer items-center gap-2 text-[13px] font-semibold text-gold-dark transition-colors hover:text-ink"
+                    >
+                      <span>Consultar nota</span>
+                      <span
+                        aria-hidden="true"
+                        className="transition-transform duration-300 ease-out group-hover/btn:translate-x-1"
+                      >
+                        →
+                      </span>
+                    </button>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
-
-          <a
-            href={SITE_INFO.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[13px] font-semibold text-gold-dark underline-offset-4 transition-colors hover:underline"
-          >
-            Acompanhar {SITE_INFO.instagramHandle}{' '}
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <div className="grid grid-cols-1 items-stretch gap-3.5 lg:grid-cols-3 lg:gap-[22px]">
-          {LEGAL_NOTES.map((note) => (
-            <article
-              key={note.id}
-              className="flex flex-col justify-between border border-line bg-ivory p-6 transition-colors duration-200 hover:border-gold/70 lg:px-[27px] lg:pb-6 lg:pt-7"
-            >
-              <div>
-                <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.13em] text-gold-dark">
-                  <span>{note.category}</span>
-                  <span aria-hidden="true" className="mx-2 text-muted/60">
-                    ·
-                  </span>
-                  <span className="font-medium normal-case tracking-normal text-muted">
-                    {note.readingTime}
-                  </span>
-                </p>
-                <h3 className="mb-3 font-serif text-[23px] font-normal leading-[1.25] text-ink">
-                  {note.title}
-                </h3>
-                <p className="text-[14px] text-muted">{note.summary}</p>
-              </div>
-
-              <div className="mt-7 border-t border-line pt-4">
-                <button
-                  type="button"
-                  onClick={(event) => handleOpenNote(note, event.currentTarget)}
-                  className="flex min-h-[36px] w-full cursor-pointer items-center justify-between gap-3 text-left text-[12px] font-bold text-gold-dark transition-colors hover:text-ink"
-                >
-                  <span>Consultar nota completa</span>
-                  <span aria-hidden="true" className="text-[15px] leading-none">
-                    →
-                  </span>
-                </button>
-              </div>
-            </article>
-          ))}
         </div>
       </div>
 
@@ -134,21 +182,19 @@ export function LegalNotes({ onSelectTopic }: LegalNotesProps) {
             }
           }}
         >
-          <div className="max-h-[88vh] w-full max-w-[640px] overflow-y-auto border border-line bg-ivory p-6 shadow-[0_24px_60px_rgba(39,39,34,0.2)] sm:p-10">
+          <div className="animate-modal-reveal max-h-[88vh] w-full max-w-[640px] overflow-y-auto border border-line bg-ivory p-6 shadow-[0_24px_60px_rgba(39,39,34,0.22)] sm:p-10">
             <div className="flex items-start justify-between gap-4 border-b border-line pb-5">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold-dark">
+                <p className="text-[13px] font-medium text-gold-dark">
                   <span>{activeNote.category}</span>
                   <span aria-hidden="true" className="mx-2 text-muted/60">
                     ·
                   </span>
-                  <span className="font-medium normal-case tracking-normal text-muted">
-                    {activeNote.readingTime}
-                  </span>
+                  <span className="text-muted">{activeNote.readingTime}</span>
                 </p>
                 <h3
                   id="note-modal-title"
-                  className="mt-2.5 text-balance font-serif text-[26px] font-normal leading-[1.2] text-ink sm:text-[31px]"
+                  className="mt-2.5 text-balance font-serif text-[26px] font-normal leading-[1.2] text-ink sm:text-[32px]"
                 >
                   {activeNote.title}
                 </h3>
@@ -165,22 +211,23 @@ export function LegalNotes({ onSelectTopic }: LegalNotesProps) {
               </button>
             </div>
 
-            <div className="mt-6 max-w-[65ch] space-y-4 text-[15px] leading-[1.82] text-[#45443e]">
+            <div className="mt-6 max-w-[65ch] space-y-4 text-[15.5px] leading-[1.82] text-[#45443e]">
               {activeNote.paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
 
             <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
-              <p className="text-[12px] text-muted">
-                Nota de caráter exclusivamente informativo · {SITE_INFO.oab}
+              <p className="text-[12.5px] text-muted">
+                Conteúdo informativo · {SITE_INFO.oab}
               </p>
               <button
                 type="button"
                 onClick={() => handleConsultFromNote(activeNote.triageContext)}
-                className="inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border border-gold-dark bg-gold-dark px-4 text-[12px] font-semibold text-white transition-colors hover:border-gold-deep hover:bg-gold-deep"
+                className="btn-curtain btn-curtain-dark inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border border-gold-dark bg-gold-dark px-4 text-[12.5px] font-semibold text-white transition-colors hover:border-gold-deep"
               >
-                Orientação sobre este tema <span aria-hidden="true">→</span>
+                <span>Orientação sobre este tema</span>
+                <span aria-hidden="true">→</span>
               </button>
             </div>
           </div>

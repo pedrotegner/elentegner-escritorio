@@ -15,12 +15,21 @@
 
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "DM Sans", Arial, sans-serif;
+
+  /* Golden Ratio modular scale (phi = 1.618, sqrt(phi) = 1.272) */
+  --phi: 1.618;
+  --space-phi-1: 1rem;
+  --space-phi-2: 1.618rem;
+  --space-phi-3: 2.618rem;
+  --space-phi-4: 4.236rem;
+  --space-phi-5: 6.854rem;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 76px;
   }
 
   body {
@@ -28,8 +37,8 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.618;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -50,20 +59,124 @@
   }
 }
 
+/* Golden proportion helpers */
+.golden-container {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .golden-container {
+    width: min(1180px, calc(100% - 68px));
+  }
+}
+
+/* Subtle ambient orbital rings in Hero (Golden ratio diameters) */
+@keyframes orbital-breathe {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.035) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+@keyframes editorial-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes header-settle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modal-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Curtain-sweep fill for refined editorial buttons */
+@layer components {
+  .btn-curtain {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn-curtain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 380ms var(--ease-editorial);
+  }
+
+  .btn-curtain:hover::before,
+  .btn-curtain:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  .btn-curtain-dark::before {
+    background-color: var(--color-gold-deep);
+  }
+
+  .btn-curtain-gold::before {
+    background-color: var(--color-gold-dark);
+  }
+}
+
 .hero-orbital-accent::after {
   content: "";
   position: absolute;
   z-index: 0;
-  width: 520px;
-  height: 520px;
-  right: -255px;
-  top: -255px;
-  border: 1px solid rgba(174, 138, 80, 0.14);
+  width: 540px;
+  height: 540px;
+  right: -260px;
+  top: -260px;
+  border: 1px solid rgba(174, 138, 80, 0.16);
   border-radius: 9999px;
   box-shadow:
-    0 0 0 38px rgba(174, 138, 80, 0.025),
-    0 0 0 77px rgba(174, 138, 80, 0.02);
+    0 0 0 42px rgba(174, 138, 80, 0.025),
+    0 0 0 110px rgba(174, 138, 80, 0.018);
   pointer-events: none;
+  animation: orbital-breathe 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-header-settle {
+  animation: header-settle 540ms var(--ease-editorial) both;
+}
+
+.animate-hero-rise {
+  animation: editorial-rise 680ms var(--ease-editorial) both;
+}
+
+.animate-modal-reveal {
+  animation: modal-reveal 280ms var(--ease-editorial) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

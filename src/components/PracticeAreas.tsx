@@ -3,6 +3,7 @@ import {
   PRACTICE_AREAS,
   type TriageContextOption,
 } from '../data/siteContent';
+import { Reveal, RevealLine } from './Reveal';
 
 interface PracticeAreasProps {
   onSelectTopic: (topic: TriageContextOption) => void;
@@ -11,67 +12,67 @@ interface PracticeAreasProps {
 export function PracticeAreas({ onSelectTopic }: PracticeAreasProps) {
   return (
     <>
-      <section id="atuacao" className="bg-ivory py-[76px] md:py-[105px]">
-        <div className="mx-auto w-[min(1160px,calc(100%-40px))] md:w-[min(1160px,calc(100%-56px))]">
-          <div className="mb-9 flex flex-col justify-between gap-4 md:mb-[53px] lg:flex-row lg:items-end lg:gap-9">
-            <div className="max-w-[720px]">
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.15em] text-gold-dark">
-                Áreas de atuação
-              </p>
-              <h2 className="text-balance font-serif text-[clamp(32px,4.3vw,49px)] font-normal leading-[1.16] tracking-[-0.035em] text-ink">
-                A defesa acompanha cada etapa do processo.
+      <section id="atuacao" className="bg-ivory py-[68px] md:py-[110px]">
+        <div className="golden-container">
+          <Reveal className="mb-[42px] grid grid-cols-1 items-end gap-[26px] lg:mb-[68px] lg:grid-cols-[1.618fr_1fr] lg:gap-[68px]">
+            <div>
+              <h2 className="text-balance font-serif text-[clamp(30px,4vw,46px)] font-normal leading-[1.14] tracking-[-0.035em] text-ink">
+                A defesa acompanha cada etapa do processo penal.
               </h2>
-              <p className="mt-[18px] max-w-[610px] text-[16px] text-muted">
-                Atuação em investigação, processos criminais, tribunais e execução
-                penal, com análise das particularidades de cada caso.
-              </p>
             </div>
-            <p className="max-w-[260px] text-[14px] text-muted lg:mb-1">
-              O primeiro contato permite compreender o momento da demanda e
-              orientar os próximos passos.
+            <p className="m-0 text-[15px] leading-[1.7] text-muted">
+              Atuação em investigação, processos criminais, tribunais superiores
+              e execução penal, com análise individualizada de cada caso.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="border-t border-line">
-            {PRACTICE_AREAS.map((area) => (
-              <article
-                key={area.number}
-                className="grid grid-cols-[38px_1fr] gap-x-4 gap-y-3 border-b border-line py-6 md:grid-cols-[68px_minmax(220px,0.85fr)_1.3fr] md:gap-6 md:px-1 md:py-[31px]"
-              >
-                <span className="row-span-2 pt-1 font-serif text-[24px] tabular-nums leading-none text-gold md:row-span-1">
-                  {area.number}
-                </span>
+          <RevealLine className="bg-line" />
 
-                <h3 className="font-serif text-[23px] font-normal leading-[1.25] text-ink md:text-[25px]">
-                  {area.title}
-                </h3>
-
-                <div className="col-start-2 md:col-start-auto">
-                  <p className="max-w-[590px] text-[14px] text-muted">
-                    {area.description}
-                  </p>
-                  <ul className="mt-[18px] grid grid-cols-1 gap-x-6 gap-y-2.5 md:grid-cols-2">
-                    {area.scope.map((item) => (
-                      <li
-                        key={item}
-                        className="relative pl-4 text-[13px] leading-[1.55] text-[#55544d] before:absolute before:left-0 before:top-[0.65em] before:h-[5px] before:w-[5px] before:rounded-full before:bg-gold before:content-['']"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-5">
-                    <button
-                      type="button"
-                      onClick={() => onSelectTopic(area.triageContext)}
-                      className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 text-[12px] font-bold text-gold-dark underline-offset-4 transition-colors hover:text-ink hover:underline"
-                    >
-                      Solicitar orientação sobre esta frente{' '}
-                      <span aria-hidden="true">→</span>
-                    </button>
+          <div>
+            {PRACTICE_AREAS.map((area, index) => (
+              <Reveal key={area.number} delayMs={index * 65}>
+                <article className="group grid grid-cols-1 gap-5 border-b border-line py-7 transition-colors duration-300 hover:bg-paper/65 md:grid-cols-[1fr_1.618fr] md:gap-[42px] md:px-3 md:py-[38px]">
+                  <div className="flex items-baseline gap-5">
+                    <span className="font-serif text-[22px] tabular-nums leading-none text-gold transition-[color,transform] duration-300 ease-out group-hover:translate-x-1 group-hover:text-gold-dark">
+                      {area.number}
+                    </span>
+                    <h3 className="m-0 font-serif text-[24px] font-normal leading-[1.24] text-ink transition-colors duration-200 group-hover:text-gold-dark md:text-[26px]">
+                      {area.title}
+                    </h3>
                   </div>
-                </div>
-              </article>
+
+                  <div>
+                    <p className="max-w-[600px] text-[15px] leading-[1.7] text-muted">
+                      {area.description}
+                    </p>
+                    <ul className="mt-5 grid grid-cols-1 gap-x-7 gap-y-2.5 sm:grid-cols-2">
+                      {area.scope.map((item) => (
+                        <li
+                          key={item}
+                          className="relative pl-4 text-[13.5px] leading-[1.55] text-[#55544d] before:absolute before:left-0 before:top-[0.65em] before:h-[4.5px] before:w-[4.5px] before:rotate-45 before:bg-gold before:content-['']"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-5">
+                      <button
+                        type="button"
+                        onClick={() => onSelectTopic(area.triageContext)}
+                        className="group/btn inline-flex min-h-[38px] cursor-pointer items-center gap-2 text-[13px] font-semibold text-gold-dark transition-colors hover:text-ink"
+                      >
+                        <span>Orientação nesta área</span>
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform duration-300 ease-out group-hover/btn:translate-x-1"
+                        >
+                          →
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -79,42 +80,41 @@ export function PracticeAreas({ onSelectTopic }: PracticeAreasProps) {
 
       <section
         aria-labelledby="forma-atuacao-titulo"
-        className="bg-soft py-[76px] md:py-[105px]"
+        className="bg-soft py-[68px] md:py-[110px]"
       >
-        <div className="mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-1 items-start gap-10 md:w-[min(1160px,calc(100%-56px))] lg:grid-cols-[0.9fr_1.1fr] lg:gap-[90px]">
-          <div className="lg:max-w-[410px]">
-            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.15em] text-gold-dark">
-              Forma de atuação
-            </p>
+        <div className="golden-container grid grid-cols-1 items-start gap-[42px] lg:grid-cols-[1fr_1.618fr] lg:gap-[68px]">
+          <Reveal className="lg:sticky lg:top-28">
             <h2
               id="forma-atuacao-titulo"
-              className="text-balance font-serif text-[clamp(32px,4.3vw,49px)] font-normal leading-[1.16] tracking-[-0.035em] text-ink"
+              className="text-balance font-serif text-[clamp(30px,3.8vw,44px)] font-normal leading-[1.15] tracking-[-0.035em] text-ink"
             >
               Trabalho jurídico atento ao que cada caso exige.
             </h2>
-            <p className="mt-5 text-[15px] text-muted">
+            <p className="mt-5 text-[15px] leading-[1.75] text-muted">
               A condução da defesa começa pela compreensão dos fatos, dos
-              documentos disponíveis e do momento processual. A estratégia é
-              definida a partir dessa análise, sem soluções padronizadas.
+              documentos disponíveis e do momento processual. A estratégia nasce
+              dessa leitura, sem soluções padronizadas.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="border-t border-line-strong">
-            {APPROACH_STEPS.map((step) => (
-              <article
-                key={step.number}
-                className="grid grid-cols-[45px_1fr] gap-[18px] border-b border-line-strong py-[23px]"
-              >
-                <span className="font-serif text-[20px] tabular-nums text-gold-dark">
-                  {step.number}
-                </span>
-                <div>
-                  <h3 className="mb-1.5 font-serif text-[21px] font-normal text-ink">
-                    {step.title}
-                  </h3>
-                  <p className="text-[14px] text-muted">{step.description}</p>
-                </div>
-              </article>
+          <div>
+            <RevealLine className="bg-line-strong" />
+            {APPROACH_STEPS.map((step, index) => (
+              <Reveal key={step.number} delayMs={index * 80}>
+                <article className="group grid grid-cols-[44px_1fr] gap-5 border-b border-line-strong py-7">
+                  <span className="font-serif text-[21px] tabular-nums text-gold-dark transition-transform duration-300 ease-out group-hover:translate-x-1">
+                    {step.number}
+                  </span>
+                  <div>
+                    <h3 className="mb-2 font-serif text-[23px] font-normal text-ink">
+                      {step.title}
+                    </h3>
+                    <p className="m-0 max-w-[56ch] text-[15px] leading-[1.7] text-muted">
+                      {step.description}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>

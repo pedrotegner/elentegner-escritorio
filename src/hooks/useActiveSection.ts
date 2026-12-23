@@ -1,52 +1,100 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { getHeaderOffset, scrollToSection } from '../utils/navigation';
 
-export function useActiveSection(sectionIds: string[]): string {
+export function useActiveSection(sectionIds: string[]) {
   const [activeId, setActiveId] = useState<string>('');
+  const lockedTargetRef = useRef<{ id: string; until: number } | null>(null);
+
+  const navigateTo = useCallback((sectionId: string) => {
+    const normalizedId = sectionId === 'inicio' ? '' : sectionId;
+    setActiveId(normalizedId);
+    lockedTargetRef.current = {
+      id: normalizedId,
+      until: performance.now() + 900,
+    };
+    scrollToSection(sectionId);
+  }, []);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+    if (typeof window === 'undefined' || sectionIds.length === 0) {
       return;
     }
 
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    let frameId = 0;
 
-    if (elements.length === 0) {
-      return;
-    }
+    const releaseLock = () => {
+      lockedTargetRef.current = null;
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    const computeActiveSection = () => {
+      frameId = 0;
 
-        if (visibleEntries.length > 0) {
-          setActiveId(visibleEntries[0].target.id);
+      const lock = lockedTargetRef.current;
+      if (lock && performance.now() < lock.until) {
+        return;
+      }
+      if (lock) {
+        lockedTargetRef.current = null;
+      }
+
+      const scrollY = window.scrollY;
+      const viewportHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (scrollY < 120) {
+        setActiveId((prev) => (prev === '' ? prev : ''));
+        return;
+      }
+
+      // If at the bottom of the page, activate the final section reliably
+      if (scrollY + viewportHeight >= docHeight - 28) {
+        const lastId = sectionIds[sectionIds.length - 1];
+        setActiveId((prev) => (prev === lastId ? prev : lastId));
+        return;
+      }
+
+      const headerOffset = getHeaderOffset();
+      const anchorLine = headerOffset + Math.min(viewportHeight * 0.28, 220);
+
+      let currentActive = '';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) {
+          continue;
         }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.35, 0.6],
-      },
-    );
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorLine) {
+          currentActive = id;
+        } else {
+          break;
+        }
+      }
 
-    elements.forEach((el) => observer.observe(el));
+      setActiveId((prev) => (prev === currentActive ? prev : currentActive));
+    };
 
-    const handleScrollTop = () => {
-      if (window.scrollY < 160) {
-        setActiveId('');
+    const scheduleCompute = () => {
+      if (!frameId) {
+        frameId = window.requestAnimationFrame(computeActiveSection);
       }
     };
 
-    window.addEventListener('scroll', handleScrollTop, { passive: true });
+    computeActiveSection();
+    window.addEventListener('scroll', scheduleCompute, { passive: true });
+    window.addEventListener('resize', scheduleCompute, { passive: true });
+    window.addEventListener('wheel', releaseLock, { passive: true });
+    window.addEventListener('touchstart', releaseLock, { passive: true });
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', handleScrollTop);
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+      }
+      window.removeEventListener('scroll', scheduleCompute);
+      window.removeEventListener('resize', scheduleCompute);
+      window.removeEventListener('wheel', releaseLock);
+      window.removeEventListener('touchstart', releaseLock);
     };
   }, [sectionIds]);
 
-  return activeId;
+  return { activeSection: activeId, navigateTo };
 }

@@ -4,7 +4,7 @@ interface MonogramProps {
   className?: string;
 }
 
-const LETTER_M_PATH = `
+const MONOGRAM_M_PATH = `
   M 174 286
   L 318 286
   L 500 638
@@ -30,9 +30,9 @@ const LETTER_M_PATH = `
   L 242 370
   C 242 323 222 303 174 303
   Z
-`;
+`.trim();
 
-const LETTER_T_PATH = `
+const MONOGRAM_T_PATH = `
   M 262 132
   L 738 132
   L 744 250
@@ -50,7 +50,7 @@ const LETTER_T_PATH = `
   C 314 168 284 196 272 250
   L 256 250
   Z
-`;
+`.trim();
 
 export function Monogram({ className = 'w-7 h-7' }: MonogramProps) {
   const uniqueId = useId().replace(/:/g, '');
@@ -66,7 +66,7 @@ export function Monogram({ className = 'w-7 h-7' }: MonogramProps) {
       className={className}
     >
       <defs>
-        <path id={letterMId} d={LETTER_M_PATH} />
+        <path id={letterMId} d={MONOGRAM_M_PATH} />
         <mask id={maskId}>
           <rect width="1000" height="1000" fill="#FFFFFF" />
           <use
@@ -79,7 +79,7 @@ export function Monogram({ className = 'w-7 h-7' }: MonogramProps) {
           />
         </mask>
       </defs>
-      <path mask={`url(#${maskId})`} fill="currentColor" d={LETTER_T_PATH} />
+      <path mask={`url(#${maskId})`} fill="currentColor" d={MONOGRAM_T_PATH} />
       <use href={`#${letterMId}`} fill="currentColor" />
     </svg>
   );

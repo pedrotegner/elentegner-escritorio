@@ -1,147 +1,158 @@
-import {
-  CREDENTIALS,
-  HERO_HIGHLIGHTS,
-  SITE_INFO,
-  buildWhatsAppUrl,
-} from '../data/siteContent';
+import { type MouseEvent } from 'react';
+import { CREDENTIALS, SITE_INFO } from '../data/siteContent';
 import { Monogram } from './Monogram';
+import { Reveal } from './Reveal';
 
-export function Hero() {
-  const whatsappHref = buildWhatsAppUrl();
+interface HeroProps {
+  onNavigate: (sectionId: string) => void;
+}
+
+export function Hero({ onNavigate }: HeroProps) {
+  const handleAnchor = (
+    event: MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+  ) => {
+    event.preventDefault();
+    onNavigate(sectionId);
+  };
 
   return (
     <>
       <section
         id="inicio"
-        className="hero-orbital-accent relative overflow-hidden py-16 md:pb-[72px] md:pt-[90px]"
+        className="hero-orbital-accent relative overflow-hidden py-[68px] md:py-[110px]"
       >
-        <div className="relative z-10 mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-1 items-center gap-10 md:w-[min(1160px,calc(100%-56px))] md:grid-cols-[1.15fr_0.85fr] md:gap-9 lg:grid-cols-[1.2fr_0.8fr] lg:gap-[68px]">
+        <div className="golden-container relative z-10 grid grid-cols-1 items-center gap-[42px] lg:grid-cols-[1.618fr_1fr] lg:gap-[68px]">
           <div>
-            <p className="mb-6 inline-flex items-center gap-2.5 text-[12px] font-bold uppercase leading-snug tracking-[0.15em] text-gold-dark">
-              Advocacia criminal
-            </p>
-            <h1 className="max-w-[710px] text-balance font-serif text-[clamp(40px,10.5vw,68px)] font-normal leading-[1.07] tracking-[-0.045em] text-ink md:text-[clamp(43px,5.4vw,66px)]">
+            <h1
+              style={{ animationDelay: '60ms' }}
+              className="animate-hero-rise max-w-[680px] text-balance font-serif text-[clamp(38px,9.8vw,68px)] font-normal leading-[1.06] tracking-[-0.04em] text-ink md:text-[clamp(42px,5.2vw,68px)]"
+            >
               Defesa criminal com preparo,{' '}
               <em className="font-normal italic text-gold-dark">estratégia</em> e
               presença.
             </h1>
-            <p className="mb-[30px] mt-[26px] max-w-[600px] text-[15px] leading-[1.85] text-muted md:text-[16px]">
-              Atuação em todas as etapas da defesa criminal, da investigação aos
-              tribunais superiores. Atendimento direto pela{' '}
-              {SITE_INFO.lawyerName}, em Camboriú, Balneário Camboriú e outras
-              regiões do país.
+
+            <p
+              style={{ animationDelay: '140ms' }}
+              className="animate-hero-rise mb-[34px] mt-[26px] max-w-[580px] text-[16px] leading-[1.75] text-muted"
+            >
+              Atuação técnica em todas as etapas da defesa penal, da
+              investigação defensiva aos tribunais superiores. Atendimento
+              conduzido pela {SITE_INFO.lawyerName} em Camboriú, Balneário
+              Camboriú e em todo o Brasil.
             </p>
 
-            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap border border-gold-dark bg-gold-dark px-5 text-[13px] font-semibold text-white transition-colors duration-200 hover:border-gold-deep hover:bg-gold-deep"
-              >
-                Entrar em contato <span aria-hidden="true">↗</span>
-              </a>
+            <div
+              style={{ animationDelay: '220ms' }}
+              className="animate-hero-rise flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-7"
+            >
               <a
                 href="#atuacao"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap border border-gold-dark px-5 text-[13px] font-semibold text-gold-dark transition-colors duration-200 hover:bg-gold-dark hover:text-white"
+                onClick={(event) => handleAnchor(event, 'atuacao')}
+                className="btn-curtain btn-curtain-dark group inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap border border-gold-dark bg-gold-dark px-6 text-[13.5px] font-semibold text-white transition-colors duration-300 hover:border-gold-deep"
               >
-                Conhecer a atuação <span aria-hidden="true">↓</span>
+                <span>Conhecer a atuação</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 ease-out group-hover:translate-y-0.5"
+                >
+                  ↓
+                </span>
+              </a>
+              <a
+                href="#banca"
+                onClick={(event) => handleAnchor(event, 'banca')}
+                className="group inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap text-[13.5px] font-semibold text-gold-dark transition-colors duration-200 hover:text-ink sm:justify-start"
+              >
+                <span>Conhecer o escritório</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 ease-out group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </a>
             </div>
 
-            <p className="mt-6 text-[13px] text-[#5e5c54]">
-              Atendimento presencial e online, mediante agendamento.
+            <p
+              style={{ animationDelay: '290ms' }}
+              className="animate-hero-rise mt-[26px] text-[13px] text-[#5e5c54]"
+            >
+              Atendimento sigiloso, presencial e online, mediante agendamento.
             </p>
           </div>
 
+          {/* 38.2% Golden Ratio Sculptural Identity Monolith */}
           <aside
-            aria-label="Identidade e atendimento Tegner Moreira Advocacia Criminal"
-            className="relative border border-line bg-ivory p-7 sm:p-9"
+            aria-label="Identidade Tegner Moreira Advocacia, Dra. Elen Cristina Tegner Moreira"
+            style={{ animationDelay: '180ms' }}
+            className="animate-hero-rise group relative flex min-h-[300px] items-center justify-center border border-line bg-ivory p-9 transition-[border-color,box-shadow] duration-500 hover:border-gold/55 hover:shadow-[0_24px_48px_-32px_rgba(39,39,34,0.14)] lg:min-h-[420px] lg:p-[42px]"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-[12px] border border-gold/25"
+              className="pointer-events-none absolute inset-[14px] border border-gold/25 transition-colors duration-500 group-hover:border-gold/45"
             />
-            <div className="relative z-10">
-              <div className="flex items-center gap-5 border-b border-line pb-6">
-                <div className="shrink-0 text-gold" aria-hidden="true">
-                  <Monogram className="block h-auto w-[68px] sm:w-[78px]" />
-                </div>
-                <div>
-                  <p className="font-serif text-[21px] font-normal leading-[1.25] text-ink">
-                    {SITE_INFO.lawyerNameLines[0]}
-                    <br />
-                    {SITE_INFO.lawyerNameLines[1]}
-                  </p>
-                  <p className="mt-1.5 tabular-nums text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark">
-                    {SITE_INFO.oab} · {SITE_INFO.locationShort}
-                  </p>
-                </div>
+            <div className="relative z-10 w-full text-center">
+              <div className="mx-auto mb-[26px] text-gold/90" aria-hidden="true">
+                <Monogram className="mx-auto block h-auto w-[108px] transition-transform duration-500 ease-out group-hover:scale-[1.03] lg:w-[138px]" />
               </div>
-
-              <dl className="mt-5 space-y-4">
-                {HERO_HIGHLIGHTS.map((item) => (
-                  <div
-                    key={item.label}
-                    className="border-b border-line/80 pb-3.5 last:border-b-0 last:pb-0"
-                  >
-                    <dt className="text-[11px] font-bold uppercase tracking-[0.13em] text-gold-dark">
-                      {item.label}
-                    </dt>
-                    <dd className="mt-0.5 text-[14px] leading-[1.55] text-[#45443e]">
-                      {item.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div className="mt-5 border-t border-line pt-4">
-                <a
-                  href="#contato"
-                  className="inline-flex items-center gap-2 text-[12px] font-bold text-gold-dark underline-offset-4 transition-colors hover:text-ink hover:underline"
-                >
-                  Preparar mensagem de atendimento{' '}
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
+              <p className="font-serif text-[22px] font-normal leading-[1.28] text-ink">
+                {SITE_INFO.lawyerNameLines[0]}
+                <br />
+                {SITE_INFO.lawyerNameLines[1]}
+              </p>
+              <div
+                aria-hidden="true"
+                className="mx-auto my-4 h-px w-10 bg-gold/50"
+              />
+              <p className="tabular-nums text-[12px] font-medium tracking-[0.12em] text-gold-dark">
+                {SITE_INFO.lawyerSpecialty} · {SITE_INFO.oab}
+              </p>
+              <p className="mt-1.5 text-[13px] text-muted">
+                Camboriú · Balneário Camboriú · SC
+              </p>
             </div>
           </aside>
         </div>
       </section>
 
+      {/* Engraved Serif Credentials Ribbon */}
       <section
-        aria-label="Informações profissionais"
+        aria-label="Credenciais profissionais"
         className="border-y border-line bg-ivory"
       >
-        <div className="mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-2 md:w-[min(1160px,calc(100%-56px))] lg:grid-cols-4">
+        <div className="golden-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {CREDENTIALS.map((item, index) => {
             const isFirst = index === 0;
             const isLast = index === CREDENTIALS.length - 1;
-            const isSecondOnMobile = index === 1;
-            const isBottomRowOnMobile = index >= 2;
+            const isSecond = index === 1;
+            const isBottomRowSm = index >= 2;
 
             return (
-              <div
-                key={item.label}
+              <Reveal
+                key={item.headline}
+                delayMs={index * 70}
                 className={[
-                  'flex min-h-[105px] flex-col justify-center px-3.5 py-4 lg:min-h-[112px] lg:px-6 lg:py-5',
-                  isFirst ? 'lg:pl-0' : '',
-                  !isLast ? 'lg:border-r lg:border-line' : '',
-                  !isSecondOnMobile && !isLast ? 'border-r border-line' : '',
-                  !isBottomRowOnMobile
-                    ? 'border-b border-line lg:border-b-0'
-                    : '',
+                  'flex flex-col justify-center py-6 sm:px-5 lg:py-7 lg:px-6',
+                  isFirst ? 'sm:pl-0 lg:pl-0' : '',
+                  isSecond ? 'sm:pr-0 lg:pr-6' : '',
+                  index === 2 ? 'sm:pl-0 lg:pl-6' : '',
+                  isLast ? 'sm:pr-0 lg:pr-0' : '',
+                  !isLast ? 'border-b border-line lg:border-b-0 lg:border-r' : '',
+                  !isSecond && !isLast ? 'sm:border-r sm:border-line' : '',
+                  isBottomRowSm ? 'sm:border-b-0' : '',
                 ]
                   .filter(Boolean)
                   .join(' ')}
               >
-                <span className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.13em] text-gold-dark">
-                  {item.label}
-                </span>
-                <span className="tabular-nums text-[14px] leading-[1.55] text-[#45443e]">
-                  {item.value}
-                </span>
-              </div>
+                <p className="m-0 font-serif text-[24px] font-normal leading-[1.2] text-ink tabular-nums">
+                  {item.headline}
+                </p>
+                <p className="mt-2 text-[13.5px] leading-[1.55] text-muted">
+                  {item.detail}
+                </p>
+              </Reveal>
             );
           })}
         </div>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tegner Moreira Advocacia | Cartao de Visita - Frente -->
+<!-- Formato total com sangria: 96 x 56 mm | Corte final: 90 x 50 mm (3 mm sangria por lado) -->
+<!-- Area de seguranca: 8 mm a partir da borda externa (5 mm internos apos o corte) -->
+<!-- Cor base sugerida grafica: Preto fosco rico (CMYK 40/35/35/95 | HEX #181816) + laminacao BOPP fosca -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="56mm" viewBox="0 0 960 560">
+  <defs>
+    <clipPath id="card-clip-front">
+      <rect width="960" height="560" />
+    </clipPath>
+    <path id="tm-m" d="M 174 286 L 318 286 L 500 638 L 682 286 L 826 286 L 826 303 C 778 303 758 323 758 370 L 758 686 C 758 734 778 754 826 754 L 826 770 L 618 770 L 618 754 C 664 754 684 734 684 686 L 684 366 L 482 755 L 280 368 L 280 686 C 280 734 300 754 348 754 L 348 770 L 174 770 L 174 754 C 222 754 242 734 242 686 L 242 370 C 242 323 222 303 174 303 Z" />
+    <mask id="tm-cut">
+      <rect width="1000" height="1000" fill="#FFFFFF" />
+      <use href="#tm-m" fill="#000000" stroke="#000000" stroke-width="34" stroke-linejoin="miter" stroke-miterlimit="3" />
+    </mask>
+  </defs>
+
+  <!-- Fundo preto fosco com sangria total (sem moldura externa) -->
+  <rect width="960" height="560" fill="#181816" />
+
+  <!-- Detalhes sutis em dourado (arcos orbitais na proporcao aurea da identidade visual) -->
+  <g clip-path="url(#card-clip-front)" fill="none" stroke="#AE8A50">
+    <circle cx="910" cy="50" r="215" stroke-width="1.35" stroke-opacity="0.18" />
+    <circle cx="910" cy="50" r="285" stroke-width="1" stroke-opacity="0.09" />
+    <circle cx="50" cy="510" r="195" stroke-width="1.2" stroke-opacity="0.13" />
+  </g>
+
+  <!-- Monograma TM centralizado (dourado envelhecido / ideal para hot stamping dourado fosco) -->
+  <g transform="translate(360 82) scale(0.24)">
+    <path mask="url(#tm-cut)" fill="#C6A468" d="M 262 132 L 738 132 L 744 250 L 728 250 C 716 196 686 168 625 168 L 539 168 L 539 795 C 539 834 560 852 607 852 L 607 868 L 393 868 L 393 852 C 440 852 461 834 461 795 L 461 168 L 375 168 C 314 168 284 196 272 250 L 256 250 Z" />
+    <use href="#tm-m" fill="#C6A468" />
+  </g>
+
+  <!-- Filete dourado com losango central da identidade visual -->
+  <line x1="322" y1="324" x2="462" y2="324" stroke="#C6A468" stroke-width="1.35" stroke-opacity="0.72" />
+  <polygon points="480,318 486,324 480,330 474,324" fill="#D4B373" />
+  <line x1="498" y1="324" x2="638" y2="324" stroke="#C6A468" stroke-width="1.35" stroke-opacity="0.72" />
+
+  <!-- Assinatura do escritorio em escala ampla e confortavel (10,8 pt e 6,2 pt) -->
+  <text x="480" y="384" text-anchor="middle" fill="#FFFEFA" font-family="'DM Sans', Arial, sans-serif" font-size="38" font-weight="600" letter-spacing="8.5">
+    TEGNER MOREIRA
+  </text>
+
+  <line x1="302" y1="418" x2="348" y2="418" stroke="#C6A468" stroke-width="1.2" stroke-opacity="0.65" />
+  <text x="480" y="426" text-anchor="middle" fill="#DEC084" font-family="'DM Sans', Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="9.5">
+    ADVOCACIA
+  </text>
+  <line x1="612" y1="418" x2="658" y2="418" stroke="#C6A468" stroke-width="1.2" stroke-opacity="0.65" />
+</svg>
