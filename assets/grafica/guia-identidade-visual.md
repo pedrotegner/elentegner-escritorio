@@ -15,6 +15,7 @@
 
 | Arquivo | Descrição | Dimensão |
 | :--- | :--- | :--- |
+| `apresentacao-identidade-visual-tegner-moreira.pdf` | Apresentação executiva em PDF (6 páginas A4 paisagem) com manual de identidade visual, paleta CMYK/HEX, tipografia, apresentação ampliada dos cartões frente e verso e prova em escala real 1:1 | `A4 Paisagem (6 págs.)` |
 | `cartao-visita-frente-96x56mm.svg` | Frente do cartão em preto fosco com monograma TM ampliado, filetes e losango dourado, arcos orbitais sutis e assinatura **Tegner Moreira Advocacia** (sem moldura externa) | `96 × 56 mm` (corte final `90 × 50 mm` + `3 mm` sangria) |
 | `cartao-visita-verso-96x56mm.svg` | Verso do cartão em preto fosco com tipografia ampliada para leitura confortável, barra e divisória vertical douradas com losango, ícones dourados de telefone (`047 99699-4987`) e endereço, cantoneiras douradas no **QR Code vetorial real** para `https://tegnermoreira.adv.br` | `96 × 56 mm` (corte final `90 × 50 mm` + `3 mm` sangria) |
 | `monograma-tm-dourado.svg` | Monograma TM vetorial vazado em Dourado Envelhecido (`#AE8A50`), ideal para hot stamping | Vetorial escalável (`1000 × 1000`) |

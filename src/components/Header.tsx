@@ -1,6 +1,6 @@
-import { type MouseEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS, SITE_INFO } from '../data/siteContent';
+import { NAV_ITEMS, SITE_INFO, TRACKED_SECTION_IDS } from '../data/siteContent';
 import { useReadingProgress } from '../hooks/useReadingProgress';
 import { Monogram } from './Monogram';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -24,11 +24,23 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
     visible: false,
   });
 
+  const headerRef = useRef<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const contactCtaRef = useRef<HTMLAnchorElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
 
-  useReadingProgress(progressBarRef);
+  const progressTargets = useMemo(
+    () => ({
+      headerRef,
+      linkRefs,
+      contactCtaRef,
+      sectionIds: TRACKED_SECTION_IDS,
+    }),
+    [],
+  );
+
+  useReadingProgress(progressBarRef, progressTargets);
 
   const focusedNavId = hoveredSection ?? activeSection;
   const isContactActive = activeSection === 'contato';
@@ -130,6 +142,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
 
   return (
     <header
+      ref={headerRef}
       data-site-header="true"
       className={`animate-header-settle sticky top-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-[420ms] [transition-timing-function:var(--ease-editorial)] ${
         scrolled
@@ -219,6 +232,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
         </nav>
 
         <a
+          ref={contactCtaRef}
           href="#contato"
           onClick={(event) => handleLinkClick(event, 'contato')}
           aria-current={isContactActive ? 'location' : undefined}
