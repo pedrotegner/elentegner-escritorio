@@ -1,4 +1,9 @@
-import { CREDENTIALS, SITE_INFO, buildWhatsAppUrl } from '../data/siteContent';
+import {
+  CREDENTIALS,
+  HERO_HIGHLIGHTS,
+  SITE_INFO,
+  buildWhatsAppUrl,
+} from '../data/siteContent';
 import { Monogram } from './Monogram';
 
 export function Hero() {
@@ -8,14 +13,14 @@ export function Hero() {
     <>
       <section
         id="inicio"
-        className="hero-orbital-accent relative overflow-hidden py-16 md:pb-[72px] md:pt-[93px]"
+        className="hero-orbital-accent relative overflow-hidden py-16 md:pb-[72px] md:pt-[90px]"
       >
-        <div className="relative z-10 mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-1 items-center gap-10 md:w-[min(1160px,calc(100%-56px))] md:grid-cols-[1.1fr_0.9fr] md:gap-9 lg:grid-cols-[1.25fr_0.75fr] lg:gap-[70px]">
+        <div className="relative z-10 mx-auto grid w-[min(1160px,calc(100%-40px))] grid-cols-1 items-center gap-10 md:w-[min(1160px,calc(100%-56px))] md:grid-cols-[1.15fr_0.85fr] md:gap-9 lg:grid-cols-[1.2fr_0.8fr] lg:gap-[68px]">
           <div>
             <p className="mb-6 inline-flex items-center gap-2.5 text-[12px] font-bold uppercase leading-snug tracking-[0.15em] text-gold-dark">
               Advocacia criminal
             </p>
-            <h1 className="max-w-[710px] text-balance font-serif text-[clamp(40px,10.5vw,68px)] font-normal leading-[1.07] tracking-[-0.045em] text-ink md:text-[clamp(43px,5.5vw,68px)]">
+            <h1 className="max-w-[710px] text-balance font-serif text-[clamp(40px,10.5vw,68px)] font-normal leading-[1.07] tracking-[-0.045em] text-ink md:text-[clamp(43px,5.4vw,66px)]">
               Defesa criminal com preparo,{' '}
               <em className="font-normal italic text-gold-dark">estratégia</em> e
               presença.
@@ -32,46 +37,73 @@ export function Hero() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap border border-gold bg-gold px-5 text-[13px] font-semibold text-white transition-colors duration-200 hover:border-gold-dark hover:bg-gold-dark"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap border border-gold-dark bg-gold-dark px-5 text-[13px] font-semibold text-white transition-colors duration-200 hover:border-gold-deep hover:bg-gold-deep"
               >
                 Entrar em contato <span aria-hidden="true">↗</span>
               </a>
               <a
                 href="#atuacao"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap border border-gold px-5 text-[13px] font-semibold text-gold-dark transition-colors duration-200 hover:bg-gold hover:text-white"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2.5 whitespace-nowrap border border-gold-dark px-5 text-[13px] font-semibold text-gold-dark transition-colors duration-200 hover:bg-gold-dark hover:text-white"
               >
                 Conhecer a atuação <span aria-hidden="true">↓</span>
               </a>
             </div>
 
-            <p className="mt-6 text-[13px] text-[#66645c]">
+            <p className="mt-6 text-[13px] text-[#5e5c54]">
               Atendimento presencial e online, mediante agendamento.
             </p>
           </div>
 
           <aside
-            aria-label="Identidade Tegner Moreira Advocacia Criminal"
-            className="relative flex min-h-[285px] items-center justify-center border border-line bg-ivory p-8 md:min-h-[360px] lg:min-h-[410px] lg:p-9"
+            aria-label="Identidade e atendimento Tegner Moreira Advocacia Criminal"
+            className="relative border border-line bg-ivory p-7 sm:p-9"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-[14px] border border-gold/25"
+              className="pointer-events-none absolute inset-[12px] border border-gold/25"
             />
-            <div className="relative z-10 w-full text-center">
-              <div className="mx-auto mb-4 text-gold/90" aria-hidden="true">
-                <Monogram className="mx-auto block h-auto w-[112px] md:w-[clamp(112px,13vw,160px)]" />
+            <div className="relative z-10">
+              <div className="flex items-center gap-5 border-b border-line pb-6">
+                <div className="shrink-0 text-gold" aria-hidden="true">
+                  <Monogram className="block h-auto w-[68px] sm:w-[78px]" />
+                </div>
+                <div>
+                  <p className="font-serif text-[21px] font-normal leading-[1.25] text-ink">
+                    {SITE_INFO.lawyerNameLines[0]}
+                    <br />
+                    {SITE_INFO.lawyerNameLines[1]}
+                  </p>
+                  <p className="mt-1.5 tabular-nums text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark">
+                    {SITE_INFO.oab} · {SITE_INFO.locationShort}
+                  </p>
+                </div>
               </div>
-              <p className="font-serif text-[21px] font-normal leading-[1.3] text-ink">
-                {SITE_INFO.lawyerNameLines[0]}
-                <br />
-                {SITE_INFO.lawyerNameLines[1]}
-              </p>
-              <p className="mt-2 tabular-nums text-[11px] font-semibold uppercase tracking-[0.17em] text-muted">
-                {SITE_INFO.oab}
-              </p>
-              <p className="mt-8 text-[11px] uppercase tracking-[0.11em] text-gold-dark">
-                {SITE_INFO.locationShort}
-              </p>
+
+              <dl className="mt-5 space-y-4">
+                {HERO_HIGHLIGHTS.map((item) => (
+                  <div
+                    key={item.label}
+                    className="border-b border-line/80 pb-3.5 last:border-b-0 last:pb-0"
+                  >
+                    <dt className="text-[11px] font-bold uppercase tracking-[0.13em] text-gold-dark">
+                      {item.label}
+                    </dt>
+                    <dd className="mt-0.5 text-[14px] leading-[1.55] text-[#45443e]">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-5 border-t border-line pt-4">
+                <a
+                  href="#contato"
+                  className="inline-flex items-center gap-2 text-[12px] font-bold text-gold-dark underline-offset-4 transition-colors hover:text-ink hover:underline"
+                >
+                  Preparar mensagem de atendimento{' '}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
           </aside>
         </div>
@@ -96,7 +128,9 @@ export function Hero() {
                   isFirst ? 'lg:pl-0' : '',
                   !isLast ? 'lg:border-r lg:border-line' : '',
                   !isSecondOnMobile && !isLast ? 'border-r border-line' : '',
-                  !isBottomRowOnMobile ? 'border-b border-line lg:border-b-0' : '',
+                  !isBottomRowOnMobile
+                    ? 'border-b border-line lg:border-b-0'
+                    : '',
                 ]
                   .filter(Boolean)
                   .join(' ')}

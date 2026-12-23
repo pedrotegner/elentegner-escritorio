@@ -14,6 +14,7 @@ export interface PracticeArea {
   title: string;
   description: string;
   scope: string[];
+  triageContext: TriageContextOption;
 }
 
 export interface ApproachStep {
@@ -30,13 +31,53 @@ export interface LawyerDetail {
 export interface LegalNote {
   id: string;
   category: string;
+  readingTime: string;
   title: string;
   summary: string;
   paragraphs: string[];
+  triageContext: TriageContextOption;
 }
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const TRIAGE_CONTEXT_OPTIONS = [
+  'Investigação / Delegacia',
+  'Ação Penal em Curso',
+  'Habeas Corpus / STJ / STF',
+  'Execução Penal (SEEU)',
+  'Atuação Preventiva',
+  'Outro assunto',
+] as const;
+
+export type TriageContextOption = (typeof TRIAGE_CONTEXT_OPTIONS)[number];
+
+export const TRIAGE_MOMENT_OPTIONS = [
+  {
+    id: 'urgente',
+    label: 'Situação urgente',
+    hint: 'Flagrante, intimação ou medida iminente',
+  },
+  {
+    id: 'andamento',
+    label: 'Processo em andamento',
+    hint: 'Ação penal, recurso ou execução',
+  },
+  {
+    id: 'preventiva',
+    label: 'Orientação preventiva',
+    hint: 'Consulta ou análise prévia',
+  },
+] as const;
+
+export type TriageMomentLabel = (typeof TRIAGE_MOMENT_OPTIONS)[number]['label'];
+
 export interface TriageFormValues {
-  context: string;
+  context: TriageContextOption;
+  moment: TriageMomentLabel;
   name: string;
   city: string;
   summary: string;
@@ -68,17 +109,33 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'atuacao', label: 'Atuação', href: '#atuacao' },
   { id: 'banca', label: 'A advogada', href: '#banca' },
   { id: 'notas', label: 'Conteúdo', href: '#notas' },
+  { id: 'duvidas', label: 'Dúvidas', href: '#duvidas' },
   { id: 'contato', label: 'Contato', href: '#contato' },
+];
+
+export const HERO_HIGHLIGHTS: CredentialItem[] = [
+  {
+    label: 'Atendimento',
+    value: 'Presencial em Camboriú / BC e online nacional',
+  },
+  {
+    label: 'Condução',
+    value: 'Atendimento direto com a advogada titular',
+  },
+  {
+    label: 'Sigilo',
+    value: 'Confidencialidade desde o primeiro contato',
+  },
 ];
 
 export const CREDENTIALS: CredentialItem[] = [
   {
-    label: 'Experiência judiciária',
-    value: 'Ex-assessora jurídica em gabinete criminal',
+    label: 'Experiência',
+    value: 'Mais de 10 anos de atividade jurídica e vivência em gabinete criminal',
   },
   {
     label: 'Formação',
-    value: 'Direito · Graduação desde 2015',
+    value: 'Direito (2015) · Especialista em Direito Público (ESMESC)',
   },
   {
     label: 'Atuação',
@@ -102,6 +159,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       'Atuação em medidas cautelares, buscas e apreensões',
       'Análise de inquéritos e procedimentos do Ministério Público',
     ],
+    triageContext: 'Investigação / Delegacia',
   },
   {
     number: '02',
@@ -114,6 +172,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       'Memoriais, alegações finais e recursos de apelação',
       'Acompanhamento em primeira e segunda instâncias',
     ],
+    triageContext: 'Ação Penal em Curso',
   },
   {
     number: '03',
@@ -126,6 +185,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       'Agravos, embargos e revisões criminais',
       'Memoriais e sustentações orais',
     ],
+    triageContext: 'Habeas Corpus / STJ / STF',
   },
   {
     number: '04',
@@ -138,6 +198,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
       'Remição, detração e pedidos de indulto',
       'Defesa em faltas disciplinares e incidentes da execução',
     ],
+    triageContext: 'Execução Penal (SEEU)',
   },
 ];
 
@@ -170,7 +231,8 @@ export const LAWYER_DETAILS: LawyerDetail[] = [
   },
   {
     term: 'Experiência',
-    description: 'Ex-assessora jurídica em gabinete criminal.',
+    description:
+      'Mais de 10 anos de atividade jurídica. Atuou como assessora jurídica em gabinete criminal, reunindo vivência prática na rotina decisória do Judiciário e na condução estratégica da defesa penal.',
   },
   {
     term: 'Atuação institucional',
@@ -188,6 +250,7 @@ export const LEGAL_NOTES: LegalNote[] = [
   {
     id: 'investigacao-defensiva',
     category: 'Investigação defensiva',
+    readingTime: '2 min de leitura',
     title: 'A defesa começa antes da denúncia.',
     summary:
       'A atuação defensiva também pode ser relevante durante a fase de investigação.',
@@ -196,10 +259,12 @@ export const LEGAL_NOTES: LegalNote[] = [
       'A investigação defensiva permite atuação proativa e lícita ainda na fase pré-processual, como o requerimento de diligências, a preservação de provas digitais ou documentais e a análise técnica dos elementos reunidos.',
       'A estratégia adequada depende das circunstâncias e dos limites legais aplicáveis a cada caso.',
     ],
+    triageContext: 'Investigação / Delegacia',
   },
   {
     id: 'stj-stf',
     category: 'STJ e STF',
+    readingTime: '2 min de leitura',
     title: 'A atuação nos tribunais começa antes do recurso.',
     summary:
       'O trabalho nas cortes superiores exige atenção à construção processual desde as instâncias anteriores.',
@@ -208,10 +273,12 @@ export const LEGAL_NOTES: LegalNote[] = [
       'O registro adequado das teses, das nulidades e das questões discutidas ao longo do processo pode ser relevante para a análise posterior, conforme as particularidades dos autos.',
       'As medidas cabíveis dependem do conteúdo da decisão e do estágio processual.',
     ],
+    triageContext: 'Habeas Corpus / STJ / STF',
   },
   {
     id: 'oab-prerrogativas',
     category: 'OAB/SC',
+    readingTime: '2 min de leitura',
     title: 'Prerrogativas são garantias da defesa.',
     summary:
       'O respeito às prerrogativas profissionais integra o funcionamento da Justiça.',
@@ -220,19 +287,49 @@ export const LEGAL_NOTES: LegalNote[] = [
       'A Dra. Elen Cristina Tegner Moreira atua na Comissão de Fiscalização da OAB/SC e como Fiscal do Sistema Estadual de Fiscalização da Região Litorânea, conforme a Portaria 849/2025, para o triênio 2025–2027.',
       'A atuação institucional é orientada pelo respeito à ética profissional e às garantias legais da advocacia.',
     ],
+    triageContext: 'Atuação Preventiva',
   },
 ];
 
-export const TRIAGE_CONTEXT_OPTIONS = [
-  'Investigação / Delegacia',
-  'Ação Penal em Curso',
-  'Habeas Corpus / STJ / STF',
-  'Execução Penal (SEEU)',
-  'Atuação Preventiva',
-  'Outro assunto',
-] as const;
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'sigilo',
+    question: 'O primeiro contato já está protegido pelo sigilo profissional?',
+    answer:
+      'Sim. O sigilo profissional é dever ético e garantia legal da advocacia desde a primeira conversa. Além disso, o formulário deste site não grava nem envia seus dados para nenhum servidor — ele apenas organiza a mensagem no seu navegador para que você revise antes de enviar pelo WhatsApp ou por e-mail.',
+  },
+  {
+    id: 'documentos',
+    question:
+      'Preciso ter o número do processo ou documentos para iniciar o atendimento?',
+    answer:
+      'Não é obrigatório para o primeiro contato. Se você já possuir o número dos autos, intimação ou guia de execução, eles ajudam na etapa seguinte de análise; porém, na mensagem inicial basta informar o assunto geral e a cidade ou comarca.',
+  },
+  {
+    id: 'online',
+    question:
+      'O atendimento online funciona para processos em outras cidades ou estados?',
+    answer:
+      'Sim. Como os processos criminais e de execução penal (SEEU) tramitam majoritariamente em meio eletrônico, é possível realizar consultas por videoconferência e atuar tanto em Santa Catarina quanto em outras comarcas do país, inclusive perante tribunais superiores (STJ e STF).',
+  },
+  {
+    id: 'urgencia',
+    question:
+      'Como proceder em situações urgentes, como intimação policial ou flagrante?',
+    answer:
+      'Em situações que exijam resposta rápida, utilize diretamente o WhatsApp ou telefone informando tratar-se de situação urgente, a cidade ou delegacia envolvida e o contato de retorno. Evite enviar documentos sensíveis antes da orientação profissional.',
+  },
+  {
+    id: 'conducao',
+    question: 'Quem conduz o atendimento e o acompanhamento do caso?',
+    answer:
+      'O atendimento inicial, o estudo dos autos e a condução estratégica da defesa são realizados diretamente pela Dra. Elen Cristina Tegner Moreira (OAB/SC 41.438), assegurando comunicação clara sobre cada etapa do procedimento.',
+  },
+];
 
-export function buildWhatsAppUrl(message: string = SITE_INFO.defaultWhatsAppMessage): string {
+export function buildWhatsAppUrl(
+  message: string = SITE_INFO.defaultWhatsAppMessage,
+): string {
   return `https://wa.me/${SITE_INFO.phoneDigits}?text=${encodeURIComponent(message)}`;
 }
 
@@ -242,6 +339,7 @@ export function buildTriageMessage(values: TriageFormValues): string {
     'Gostaria de solicitar informações sobre atendimento.',
     '',
     `Assunto: ${values.context}`,
+    `Momento da demanda: ${values.moment}`,
   ];
 
   const name = values.name.trim();
@@ -262,7 +360,9 @@ export function buildTriageMessage(values: TriageFormValues): string {
 }
 
 export function buildMailtoUrl(message: string): string {
-  const subject = encodeURIComponent('Solicitação de atendimento - Tegner Moreira');
+  const subject = encodeURIComponent(
+    'Solicitação de atendimento - Tegner Moreira',
+  );
   const body = encodeURIComponent(message);
   return `mailto:${SITE_INFO.email}?subject=${subject}&body=${body}`;
 }

@@ -32,8 +32,10 @@ export function LawyerProfile() {
           </p>
           <p className="max-w-[650px] text-[15px] text-muted">
             A Tegner Moreira Advocacia Criminal tem à frente a{' '}
-            {SITE_INFO.lawyerName}, que reúne experiência em gabinete criminal,
-            formação em Direito Público e participação em comissões da OAB/SC.
+            {SITE_INFO.lawyerName}, que reúne mais de uma década de atividade
+            jurídica, vivência como assessora em gabinete criminal,
+            especialização em Direito Público e participação ativa em comissões
+            da OAB/SC.
           </p>
           <p className="mt-4 max-w-[650px] text-[15px] text-muted">
             O atendimento é direto e voltado à compreensão cuidadosa de cada

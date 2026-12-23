@@ -1,6 +1,14 @@
-import { APPROACH_STEPS, PRACTICE_AREAS } from '../data/siteContent';
+import {
+  APPROACH_STEPS,
+  PRACTICE_AREAS,
+  type TriageContextOption,
+} from '../data/siteContent';
 
-export function PracticeAreas() {
+interface PracticeAreasProps {
+  onSelectTopic: (topic: TriageContextOption) => void;
+}
+
+export function PracticeAreas({ onSelectTopic }: PracticeAreasProps) {
   return (
     <>
       <section id="atuacao" className="bg-ivory py-[76px] md:py-[105px]">
@@ -52,6 +60,16 @@ export function PracticeAreas() {
                       </li>
                     ))}
                   </ul>
+                  <div className="mt-5">
+                    <button
+                      type="button"
+                      onClick={() => onSelectTopic(area.triageContext)}
+                      className="inline-flex min-h-[36px] cursor-pointer items-center gap-2 text-[12px] font-bold text-gold-dark underline-offset-4 transition-colors hover:text-ink hover:underline"
+                    >
+                      Solicitar orientação sobre esta frente{' '}
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}

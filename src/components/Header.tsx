@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS, SITE_INFO, buildWhatsAppUrl } from '../data/siteContent';
+import { useReadingProgress } from '../hooks/useReadingProgress';
 import { Monogram } from './Monogram';
 
 interface HeaderProps {
@@ -9,6 +10,7 @@ interface HeaderProps {
 
 export function Header({ activeSection }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const readingProgress = useReadingProgress();
   const whatsappHref = buildWhatsAppUrl();
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export function Header({ activeSection }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-gold/25 bg-paper/95 backdrop-blur-md">
-      <div className="mx-auto flex min-h-[72px] w-[min(1160px,calc(100%-40px))] items-center justify-between gap-7 md:min-h-[82px] md:w-[min(1160px,calc(100%-56px))]">
+      <div className="mx-auto flex min-h-[72px] w-[min(1160px,calc(100%-40px))] items-center justify-between gap-6 md:min-h-[82px] md:w-[min(1160px,calc(100%-56px))]">
         <a
           href="#inicio"
           aria-label="Tegner Moreira Advocacia Criminal, início"
@@ -67,7 +69,7 @@ export function Header({ activeSection }: HeaderProps) {
 
         <nav
           aria-label="Navegação principal"
-          className="hidden items-center gap-7 text-[14px] text-[#53524c] lg:flex xl:gap-8"
+          className="hidden items-center gap-6 text-[14px] text-[#53524c] lg:flex xl:gap-7"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -96,7 +98,7 @@ export function Header({ activeSection }: HeaderProps) {
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden min-h-[42px] shrink-0 items-center justify-center gap-2 whitespace-nowrap border border-gold px-4 text-[13px] font-semibold text-gold-dark transition-colors duration-200 hover:bg-gold hover:text-white lg:inline-flex"
+          className="hidden min-h-[42px] shrink-0 items-center justify-center gap-2 whitespace-nowrap border border-gold-dark px-4 text-[13px] font-semibold text-gold-dark transition-colors duration-200 hover:bg-gold-dark hover:text-white lg:inline-flex"
         >
           Falar com a advogada <span aria-hidden="true">↗</span>
         </a>
@@ -107,7 +109,7 @@ export function Header({ activeSection }: HeaderProps) {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center border border-line bg-transparent text-ink transition-colors duration-200 hover:border-gold lg:hidden"
+          className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center border border-line bg-transparent text-ink transition-colors duration-200 hover:border-gold-dark lg:hidden"
         >
           {menuOpen ? (
             <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
@@ -115,6 +117,16 @@ export function Header({ activeSection }: HeaderProps) {
             <Menu className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
           )}
         </button>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-transparent"
+      >
+        <div
+          className="h-full origin-left bg-gold-dark/75 transition-transform duration-100 ease-out will-change-transform"
+          style={{ transform: `scaleX(${readingProgress})` }}
+        />
       </div>
 
       {menuOpen && (
@@ -146,7 +158,7 @@ export function Header({ activeSection }: HeaderProps) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
-            className="mt-3.5 inline-flex min-h-[46px] items-center justify-center gap-2 border border-gold px-4 text-center text-[13px] font-semibold text-gold-dark transition-colors hover:bg-gold hover:text-white"
+            className="mt-3.5 inline-flex min-h-[46px] items-center justify-center gap-2 border border-gold-dark bg-gold-dark px-4 text-center text-[13px] font-semibold text-white transition-colors hover:bg-gold-deep"
           >
             Falar com a advogada <span aria-hidden="true">↗</span>
           </a>

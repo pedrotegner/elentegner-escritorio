@@ -4,15 +4,20 @@ import { Monogram } from './Monogram';
 interface FooterProps {
   toastMessage: string;
   toastVisible: boolean;
+  hideFloatingWhatsApp: boolean;
 }
 
-export function Footer({ toastMessage, toastVisible }: FooterProps) {
+export function Footer({
+  toastMessage,
+  toastVisible,
+  hideFloatingWhatsApp,
+}: FooterProps) {
   const currentYear = new Date().getFullYear();
   const whatsappHref = buildWhatsAppUrl();
 
   return (
     <>
-      <footer className="border-t border-line bg-soft pb-7 pt-9">
+      <footer className="border-t border-line bg-soft pb-8 pt-9">
         <div className="mx-auto w-[min(1160px,calc(100%-40px))] md:w-[min(1160px,calc(100%-56px))]">
           <div className="flex flex-col items-start justify-between gap-6 border-b border-[#ded8cc] pb-6 md:flex-row md:items-center">
             <a
@@ -38,7 +43,7 @@ export function Footer({ toastMessage, toastVisible }: FooterProps) {
 
             <nav
               aria-label="Navegação do rodapé"
-              className="flex flex-wrap gap-x-5 gap-y-3 text-[12px] text-muted"
+              className="flex flex-wrap gap-x-5 gap-y-3 text-[13px] text-muted"
             >
               {NAV_ITEMS.map((item) => (
                 <a
@@ -52,7 +57,7 @@ export function Footer({ toastMessage, toastVisible }: FooterProps) {
             </nav>
           </div>
 
-          <div className="flex flex-col justify-between gap-3 pt-5 text-[11px] text-[#5f5d55] md:flex-row md:items-center">
+          <div className="flex flex-col justify-between gap-3 pt-5 text-[12px] text-[#54524b] md:flex-row md:items-center">
             <p className="m-0 tabular-nums">
               {SITE_INFO.lawyerName} · {SITE_INFO.oab}
             </p>
@@ -68,7 +73,13 @@ export function Footer({ toastMessage, toastVisible }: FooterProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Entrar em contato pelo WhatsApp"
-        className="fixed bottom-4 right-4 z-40 grid h-[49px] w-[49px] place-items-center rounded-full bg-gold text-white shadow-[0_7px_24px_rgba(46,39,25,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-dark md:bottom-6 md:right-6 md:h-[52px] md:w-[52px]"
+        aria-hidden={hideFloatingWhatsApp}
+        tabIndex={hideFloatingWhatsApp ? -1 : 0}
+        className={`fixed bottom-4 right-4 z-40 grid h-[49px] w-[49px] place-items-center rounded-full bg-gold-dark text-white shadow-[0_7px_24px_rgba(46,39,25,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-deep md:bottom-6 md:right-6 md:h-[52px] md:w-[52px] ${
+          hideFloatingWhatsApp
+            ? 'pointer-events-none translate-y-2 opacity-0'
+            : 'translate-y-0 opacity-100'
+        }`}
       >
         <svg
           viewBox="0 0 24 24"
